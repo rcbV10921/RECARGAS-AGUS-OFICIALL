@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090713">
+  <title>RECARGAS AGUS V2 | Tienda</title>
+  <style>
+    :root{--bg:#090713;--panel:#151126;--purple:#8b5cf6;--blue:#38bdf8;--text:#f8f7ff;--muted:#b9b2ce}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38206b 0,transparent 48%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    header{padding:22px 16px;border-bottom:1px solid #ffffff18;display:flex;justify-content:center}
+    .brand{font-weight:900;letter-spacing:2px;font-size:clamp(22px,5vw,34px);text-shadow:0 0 18px #8b5cf6}
+    .brand span{color:#8b5cf6}
+    main{width:min(100% - 28px,980px);margin:34px auto}
+    .hero{text-align:center;padding:34px 18px 28px;border:1px solid #8b5cf655;border-radius:22px;background:linear-gradient(135deg,#21143cdd,#101a35dd);box-shadow:0 15px 50px #0008}
+    h1{font-size:clamp(28px,6vw,48px);margin:0 0 12px}.hero p{color:var(--muted);line-height:1.5;margin:0}
+    .tag{display:inline-block;margin-top:18px;padding:8px 13px;border-radius:99px;background:#8b5cf622;color:#d9c9ff;border:1px solid #8b5cf666;font-size:13px}
+    h2{margin:32px 0 14px;font-size:22px}
+    .form,.notice{background:var(--panel);border:1px solid #ffffff1c;border-radius:16px;padding:18px}
+    label{display:block;margin:12px 0 7px;color:#ded8ef;font-size:14px}
+    input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #51446f;background:#0d0a18;color:white;font-size:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+    .pack{padding:17px 12px;text-align:center;background:linear-gradient(145deg,#21183a,#111a30);border:1px solid #65509a;border-radius:14px}
+    .pack strong{display:block;font-size:19px}.pack small{display:block;color:var(--muted);margin-top:6px}
+    button{width:100%;margin-top:17px;padding:14px;border:0;border-radius:11px;background:linear-gradient(90deg,var(--purple),var(--blue));color:#080713;font-weight:900;font-size:16px}
+    .notice{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.5}
+    footer{text-align:center;color:#9189a8;padding:25px 12px;font-size:12px}
+  </style>
+</head>
+<body>
+  <header><div class="brand">RECARGAS <span>AGUS</span></div></header>
+  <main>
+    <section class="hero">
+      <h1>Recargá tus diamantes 💎</h1>
+      <p>Elegí tu región y paquete para comenzar tu pedido.</p>
+      <div class="tag">RECARGAS AGUS · NUEVA EXPERIENCIA</div>
+    </section>
+
+    <h2>1. Seleccioná tu país</h2>
+    <section class="form">
+      <label for="country">País o región</label>
+      <select id="country">
+        <option value="">Elegir país</option>
+        <option>Argentina</option><option>Chile</option><option>Uruguay</option>
+        <option>Paraguay</option><option>Bolivia</option><option>Perú</option>
+        <option>Colombia</option><option>Brasil</option><option>México</option>
+        <option>Otro país</option>
+      </select>
+      <label for="uid">ID de jugador (UID)</label>
+      <input id="uid" inputmode="numeric" placeholder="Ingresá tu UID de jugador">
+    </section>
+
+    <h2>2. Elegí un paquete</h2>
+    <section class="grid">
+      <div class="pack"><strong>💎 100</strong><small>Paquete de prueba</small></div>
+      <div class="pack"><strong>💎 310</strong><small>Paquete de prueba</small></div>
+      <div class="pack"><strong>💎 520</strong><small>Paquete de prueba</small></div>
+      <div class="pack"><strong>💎 1.060</strong><small>Paquete de prueba</small></div>
+    </section>
+
+    <section class="notice">
+      <strong>Importante:</strong> esta es una maqueta visual. Todavía no acepta pagos ni entrega diamantes.
+      Antes de vender, habrá que conectar un proveedor autorizado, verificar los precios por país y configurar
+      pagos seguros con un adulto responsable. Nunca ingreses contraseñas de Free Fire ni datos de tarjetas aquí.
+    </section>
+  </main>
+  <footer>© RECARGAS AGUS · Sitio de demostración independiente.</footer>
+</body>
+</html>
