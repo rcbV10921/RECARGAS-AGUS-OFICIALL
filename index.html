@@ -1,69 +1,373 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090713">
-  <title>RECARGAS AGUS V2 | Tienda</title>
-  <style>
-    :root{--bg:#090713;--panel:#151126;--purple:#8b5cf6;--blue:#38bdf8;--text:#f8f7ff;--muted:#b9b2ce}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38206b 0,transparent 48%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-    header{padding:22px 16px;border-bottom:1px solid #ffffff18;display:flex;justify-content:center}
-    .brand{font-weight:900;letter-spacing:2px;font-size:clamp(22px,5vw,34px);text-shadow:0 0 18px #8b5cf6}
-    .brand span{color:#8b5cf6}
-    main{width:min(100% - 28px,980px);margin:34px auto}
-    .hero{text-align:center;padding:34px 18px 28px;border:1px solid #8b5cf655;border-radius:22px;background:linear-gradient(135deg,#21143cdd,#101a35dd);box-shadow:0 15px 50px #0008}
-    h1{font-size:clamp(28px,6vw,48px);margin:0 0 12px}.hero p{color:var(--muted);line-height:1.5;margin:0}
-    .tag{display:inline-block;margin-top:18px;padding:8px 13px;border-radius:99px;background:#8b5cf622;color:#d9c9ff;border:1px solid #8b5cf666;font-size:13px}
-    h2{margin:32px 0 14px;font-size:22px}
-    .form,.notice{background:var(--panel);border:1px solid #ffffff1c;border-radius:16px;padding:18px}
-    label{display:block;margin:12px 0 7px;color:#ded8ef;font-size:14px}
-    input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #51446f;background:#0d0a18;color:white;font-size:16px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-    .pack{padding:17px 12px;text-align:center;background:linear-gradient(145deg,#21183a,#111a30);border:1px solid #65509a;border-radius:14px}
-    .pack strong{display:block;font-size:19px}.pack small{display:block;color:var(--muted);margin-top:6px}
-    button{width:100%;margin-top:17px;padding:14px;border:0;border-radius:11px;background:linear-gradient(90deg,var(--purple),var(--blue));color:#080713;font-weight:900;font-size:16px}
-    .notice{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.5}
-    footer{text-align:center;color:#9189a8;padding:25px 12px;font-size:12px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECARGAS AGUS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+}
+header{
+ background:#121a30;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ border-bottom:2px solid #7655ff;
+}
+.logo{
+ font-size:23px;
+ font-weight:bold;
+}
+.logo span{color:#00e5d0}
+nav button{
+ background:transparent;
+ color:white;
+ border:0;
+ padding:10px;
+ cursor:pointer;
+}
+main{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+.hero{
+ background:linear-gradient(120deg,#29205d,#123c50);
+ padding:35px;
+ border-radius:20px;
+ margin-bottom:25px;
+}
+.hero h1{font-size:38px}
+.hero p{color:#ddd}
+h2{margin-top:30px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.card{
+ background:#17213a;
+ border:1px solid #303d60;
+ border-radius:15px;
+ padding:20px;
+}
+.card h3{margin-top:8px}
+.price{
+ color:#00e5d0;
+ font-size:23px;
+ font-weight:bold;
+}
+button,.btn{
+ background:#7655ff;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 17px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover,.btn:hover{background:#927aff}
+input,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ background:#0b1428;
+ color:white;
+ border:1px solid #38476b;
+ border-radius:9px;
+}
+.page{display:none}
+.page.active{display:block}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+ margin-top:40px;
+}
+.cart-item{
+ background:#17213a;
+ padding:15px;
+ margin:10px 0;
+ border-radius:10px;
+}
+.notice{
+ color:#ffe39b;
+ font-size:13px;
+}
+</style>
 </head>
+
 <body>
-  <header><div class="brand">RECARGAS <span>AGUS</span></div></header>
-  <main>
-    <section class="hero">
-      <h1>Recargá tus diamantes 💎</h1>
-      <p>Elegí tu región y paquete para comenzar tu pedido.</p>
-      <div class="tag">RECARGAS AGUS · NUEVA EXPERIENCIA</div>
-    </section>
 
-    <h2>1. Seleccioná tu país</h2>
-    <section class="form">
-      <label for="country">País o región</label>
-      <select id="country">
-        <option value="">Elegir país</option>
-        <option>Argentina</option><option>Chile</option><option>Uruguay</option>
-        <option>Paraguay</option><option>Bolivia</option><option>Perú</option>
-        <option>Colombia</option><option>Brasil</option><option>México</option>
-        <option>Otro país</option>
-      </select>
-      <label for="uid">ID de jugador (UID)</label>
-      <input id="uid" inputmode="numeric" placeholder="Ingresá tu UID de jugador">
-    </section>
+<header>
+ <div class="logo">RECARGAS <span>AGUS</span></div>
 
-    <h2>2. Elegí un paquete</h2>
-    <section class="grid">
-      <div class="pack"><strong>💎 100</strong><small>Paquete de prueba</small></div>
-      <div class="pack"><strong>💎 310</strong><small>Paquete de prueba</small></div>
-      <div class="pack"><strong>💎 520</strong><small>Paquete de prueba</small></div>
-      <div class="pack"><strong>💎 1.060</strong><small>Paquete de prueba</small></div>
-    </section>
+ <nav>
+  <button onclick="showPage('inicio')">Inicio</button>
+  <button onclick="showPage('freefire')">Free Fire</button>
+  <button onclick="showPage('pedidos')">Pedidos</button>
+  <button onclick="showPage('ayuda')">Ayuda</button>
+  <button onclick="showPage('carrito')">🛒 <span id="cantidad">0</span></button>
+ </nav>
+</header>
 
-    <section class="notice">
-      <strong>Importante:</strong> esta es una maqueta visual. Todavía no acepta pagos ni entrega diamantes.
-      Antes de vender, habrá que conectar un proveedor autorizado, verificar los precios por país y configurar
-      pagos seguros con un adulto responsable. Nunca ingreses contraseñas de Free Fire ni datos de tarjetas aquí.
-    </section>
-  </main>
-  <footer>© RECARGAS AGUS · Sitio de demostración independiente.</footer>
+<main>
+
+<!-- INICIO -->
+<section id="inicio" class="page active">
+
+ <div class="hero">
+  <h1>RECARGAS AGUS 🔥</h1>
+  <p>Tu tienda gamer favorita.</p>
+  <p>Recargá tus juegos de manera fácil y rápida.</p>
+  <button onclick="showPage('freefire')">
+   COMPRAR AHORA
+  </button>
+ </div>
+
+ <h2>🎮 Nuestros juegos</h2>
+
+ <div class="grid">
+  <div class="card">
+   <h3>🔥 Free Fire</h3>
+   <p>Diamantes y recargas.</p>
+   <button onclick="showPage('freefire')">Ver productos</button>
+  </div>
+
+  <div class="card">
+   <h3>🧱 Roblox</h3>
+   <p>Próximamente.</p>
+  </div>
+
+  <div class="card">
+   <h3>🎮 Otros juegos</h3>
+   <p>Próximamente.</p>
+  </div>
+ </div>
+
+</section>
+
+<!-- FREE FIRE -->
+<section id="freefire" class="page">
+
+ <h1>🔥 FREE FIRE</h1>
+ <p>Ingresá tu UID para continuar.</p>
+
+ <div class="card">
+  <label>UID del jugador</label>
+  <input id="uid" type="number" placeholder="Ingresá tu UID">
+
+  <label>País</label>
+  <select id="pais">
+   <option value="AR">Argentina</option>
+   <option value="CL">Chile</option>
+   <option value="MX">México</option>
+   <option value="CO">Colombia</option>
+   <option value="PE">Perú</option>
+   <option value="US">Estados Unidos</option>
+  </select>
+ </div>
+
+ <h2>💎 Paquetes de diamantes</h2>
+
+ <div class="grid" id="productos"></div>
+
+</section>
+
+<!-- CARRITO -->
+<section id="carrito" class="page">
+
+ <h1>🛒 Mi carrito</h1>
+
+ <div id="lista"></div>
+
+ <h2 id="total">Total: $0</h2>
+
+ <button onclick="comprar()">CONFIRMAR PEDIDO DE PRUEBA</button>
+
+ <p class="notice">
+ Esta versión no realiza cobros reales.
+ </p>
+
+</section>
+
+<!-- PEDIDOS -->
+<section id="pedidos" class="page">
+
+ <h1>📦 Mis pedidos</h1>
+
+ <div id="historial"></div>
+
+</section>
+
+<!-- AYUDA -->
+<section id="ayuda" class="page">
+
+ <h1>🎧 Atención al cliente</h1>
+
+ <div class="card">
+  <h3>¿Necesitás ayuda?</h3>
+  <p>Próximamente habilitaremos nuestro soporte.</p>
+  <p>Recordá que nunca debés compartir tu contraseña.</p>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ © 2026 RECARGAS AGUS
+</footer>
+
+<script>
+
+const paquetes=[
+ {nombre:"100 Diamantes",precio:1490},
+ {nombre:"310 Diamantes",precio:4290},
+ {nombre:"520 Diamantes",precio:6990},
+ {nombre:"1060 Diamantes",precio:13990},
+ {nombre:"2180 Diamantes",precio:27990},
+ {nombre:"5600 Diamantes",precio:69990}
+];
+
+let carrito=JSON.parse(localStorage.getItem("carritoAgus")||"[]");
+let pedidos=JSON.parse(localStorage.getItem("pedidosAgus")||"[]");
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+
+ if(id==="carrito")mostrarCarrito();
+ if(id==="pedidos")mostrarPedidos();
+
+ window.scrollTo(0,0);
+}
+
+function renderProductos(){
+ const cont=document.getElementById("productos");
+
+ cont.innerHTML=paquetes.map((p,i)=>`
+  <div class="card">
+   <h3>💎 ${p.nombre}</h3>
+   <p class="price">$${p.precio.toLocaleString("es-AR")}</p>
+   <button onclick="agregar(${i})">AGREGAR</button>
+  </div>
+ `).join("");
+}
+
+function agregar(i){
+
+ const uid=document.getElementById("uid").value;
+
+ if(!/^\d{6,15}$/.test(uid)){
+  alert("Ingresá un UID válido.");
+  return;
+ }
+
+ carrito.push({
+  ...paquetes[i],
+  uid:uid
+ });
+
+ guardar();
+
+ alert("Producto agregado al carrito.");
+}
+
+function guardar(){
+ localStorage.setItem("carritoAgus",JSON.stringify(carrito));
+ localStorage.setItem("pedidosAgus",JSON.stringify(pedidos));
+ document.getElementById("cantidad").textContent=carrito.length;
+}
+
+function mostrarCarrito(){
+
+ const lista=document.getElementById("lista");
+
+ if(carrito.length===0){
+  lista.innerHTML="<p>Tu carrito está vacío.</p>";
+  document.getElementById("total").textContent="Total: $0";
+  return;
+ }
+
+ lista.innerHTML=carrito.map((p,i)=>`
+  <div class="cart-item">
+   <b>${p.nombre}</b>
+   <p>UID: ${p.uid}</p>
+   <p>$${p.precio.toLocaleString("es-AR")}</p>
+   <button onclick="eliminar(${i})">Eliminar</button>
+  </div>
+ `).join("");
+
+ let total=carrito.reduce((s,p)=>s+p.precio,0);
+
+ document.getElementById("total").textContent=
+ "Total: $"+total.toLocaleString("es-AR");
+}
+
+function eliminar(i){
+ carrito.splice(i,1);
+ guardar();
+ mostrarCarrito();
+}
+
+function comprar(){
+
+ if(carrito.length===0){
+  alert("El carrito está vacío.");
+  return;
+ }
+
+ let pedido={
+  numero:Date.now(),
+  productos:[...carrito],
+  fecha:new Date().toLocaleString("es-AR"),
+  estado:"Pendiente de pago"
+ };
+
+ pedidos.unshift(pedido);
+ carrito=[];
+
+ guardar();
+
+ alert("Pedido de prueba creado. No se realizó ningún cobro.");
+
+ showPage("pedidos");
+}
+
+function mostrarPedidos(){
+
+ const historial=document.getElementById("historial");
+
+ if(pedidos.length===0){
+  historial.innerHTML="<p>Todavía no tenés pedidos.</p>";
+  return;
+ }
+
+ historial.innerHTML=pedidos.map(p=>`
+  <div class="card">
+   <h3>Pedido #${p.numero}</h3>
+   <p>${p.fecha}</p>
+   <p>Estado: ${p.estado}</p>
+   <p>${p.productos.length} productos</p>
+  </div>
+ `).join("");
+}
+
+renderProductos();
+guardar();
+
+</script>
+
 </body>
 </html>
