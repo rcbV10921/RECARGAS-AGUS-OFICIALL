@@ -2,211 +2,316 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RECARGAS AGUS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>RECARGAS AGUS | Tienda Gamer</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#090b09;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#111511;
- border-bottom:1px solid #263126;
- position:sticky;
- top:0;
- z-index:10;
-}
-.nav{
- max-width:1250px;
- margin:auto;
- padding:17px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
-}
-.logo{font-size:22px;font-weight:900}
-.logo span{color:#39ff14}
-nav{display:flex;gap:20px}
-nav a{color:#ddd;text-decoration:none;cursor:pointer;font-size:14px}
-nav a:hover{color:#39ff14}
-button{
- border:0;
- border-radius:8px;
- padding:12px 17px;
- cursor:pointer;
- font-weight:bold;
-}
-.green{background:#39ff14;color:#080b08}
-.green:hover{background:#78ff60}
-.dark{background:#202820;color:white}
-.container{max-width:1250px;margin:auto;padding:25px 18px}
-.page{display:none}
-.page.active{display:block}
-
-/* BUSCADOR */
-
-.search{
- display:flex;
- gap:10px;
- margin:20px 0;
-}
-.search input{
- flex:1;
+:root {
+  --bg: #080b09;
+  --card: #111713;
+  --green: #39ff75;
+  --green-dark: #123b22;
+  --white: #ffffff;
+  --gray: #a5afa8;
 }
 
-/* BANNER */
-
-.banner{
- min-height:280px;
- padding:35px;
- border-radius:17px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:linear-gradient(110deg,#172317,#0b100b);
- border:1px solid #304530;
- overflow:hidden;
-}
-.banner h1{
- font-size:clamp(32px,5vw,50px);
- margin:10px 0;
-}
-.banner h1 span{color:#39ff14}
-.banner p{color:#b6c2b6;line-height:1.6}
-.banner-icon{font-size:100px}
-.tag{
- color:#39ff14;
- background:#1c301b;
- padding:7px 12px;
- border-radius:5px;
- font-size:11px;
- font-weight:bold;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-/* CATEGORIAS */
-
-.categories{
- display:flex;
- gap:10px;
- overflow-x:auto;
- padding:10px 0 18px;
-}
-.categories button{
- white-space:nowrap;
- background:#1a211a;
- color:white;
- border:1px solid #303b30;
-}
-.categories button.selected{
- background:#39ff14;
- color:black;
+html {
+  scroll-behavior: smooth;
 }
 
-/* JUEGOS */
-
-.title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:35px 0 18px;
-}
-.title h2{margin:0;font-size:23px}
-.grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:17px;
-}
-.card{
- background:#151b15;
- border:1px solid #293329;
- border-radius:13px;
- overflow:hidden;
- transition:.2s;
-}
-.card:hover{
- transform:translateY(-4px);
- border-color:#39ff14;
-}
-.cover{
- height:155px;
- display:flex;
- justify-content:center;
- align-items:center;
- font-size:65px;
- background:linear-gradient(140deg,#273727,#101510);
-}
-.cover.ff{background:linear-gradient(140deg,#4c2713,#18100b)}
-.cover.rb{background:linear-gradient(140deg,#363636,#151515)}
-.cover.pubg{background:linear-gradient(140deg,#4c4020,#15140d)}
-.cover.ml{background:linear-gradient(140deg,#183c35,#0b1714)}
-.info{padding:16px}
-.info h3{margin:8px 0}
-.info p{color:#9da89d;font-size:13px}
-.info button{width:100%;margin-top:12px}
-
-/* PRODUCTOS */
-
-input,select{
- background:#0e140e;
- border:1px solid #354035;
- border-radius:8px;
- color:white;
- padding:14px;
- width:100%;
- margin:8px 0 15px;
-}
-.box{
- background:#151b15;
- border:1px solid #293329;
- border-radius:13px;
- padding:20px;
- margin:15px 0;
-}
-.price{
- color:#39ff14;
- font-weight:bold;
- font-size:23px;
- margin:15px 0;
-}
-.product{
- padding:18px;
-}
-.product button{width:100%}
-.cart-item{
- background:#151b15;
- padding:15px;
- border-radius:10px;
- margin:10px 0;
-}
-.muted{color:#aab4aa}
-footer{
- background:#111511;
- text-align:center;
- padding:35px;
- margin-top:60px;
- color:#9da89d;
- border-top:1px solid #293329;
+body {
+  background: var(--bg);
+  color: var(--white);
 }
 
-@media(max-width:850px){
- .grid{grid-template-columns:repeat(2,1fr)}
- nav{gap:10px}
+header {
+  background: #0d120e;
+  border-bottom: 1px solid #1d3023;
+  padding: 17px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
-@media(max-width:520px){
- .nav{flex-wrap:wrap}
- nav{width:100%;justify-content:space-between}
- nav a{font-size:12px}
- .banner{padding:23px}
- .banner-icon{font-size:55px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .cover{height:115px;font-size:48px}
- .info{padding:11px}
- .info h3{font-size:14px}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.country {
+  background: #17221a;
+  border: 1px solid #315b3c;
+  color: white;
+  padding: 9px;
+  border-radius: 8px;
+  max-width: 145px;
+}
+
+.hero {
+  padding: 75px 7%;
+  background:
+    radial-gradient(ellipse at 85% 50%, #174b28 0%, transparent 45%),
+    linear-gradient(120deg, #080b09, #101c13);
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.tag {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 58px);
+  margin: 18px 0;
+  line-height: 1.08;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 530px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 23px;
+  background: var(--green);
+  color: #061009;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #83ffa5;
+}
+
+.section {
+  padding: 55px 6%;
+}
+
+.section-title {
+  margin-bottom: 10px;
+  font-size: 27px;
+}
+
+.section-description {
+  color: var(--gray);
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 14px;
+  margin-bottom: 25px;
+  border-radius: 9px;
+  border: 1px solid #294332;
+  background: #111713;
+  color: white;
+  outline: none;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  background: var(--card);
+  border: 1px solid #26382b;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.25s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
+}
+
+.game-image {
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  background: linear-gradient(135deg, #173923, #101512);
+}
+
+.game-info {
+  padding: 19px;
+}
+
+.game-info h3 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.game-info p {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.game-button {
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px;
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-button:hover {
+  background: var(--green);
+  color: #061009;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+}
+
+.benefit {
+  background: var(--card);
+  border: 1px solid #26382b;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.benefit h3 {
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.benefit p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.help {
+  background: #101912;
+  border: 1px solid #294332;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.help p {
+  color: var(--gray);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  background: #060806;
+  border-top: 1px solid #203126;
+  padding: 30px 6%;
+  text-align: center;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--green);
+}
+
+.notice {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #183b24;
+  border: 1px solid var(--green);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  z-index: 200;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .section {
+    padding: 42px 5%;
+  }
 }
 </style>
 </head>
@@ -214,324 +319,23 @@ footer{
 <body>
 
 <header>
- <div class="nav">
   <div class="logo">RECARGAS <span>AGUS</span></div>
 
   <nav>
-   <a onclick="show('inicio')">Inicio</a>
-   <a onclick="show('juegos')">Juegos</a>
-   <a onclick="show('freefire')">Free Fire</a>
-   <a onclick="show('pedidos')">Pedidos</a>
-   <a onclick="show('carrito')">🛒 <span id="count">0</span></a>
+    <a href="#inicio">Inicio</a>
+    <a href="#juegos">Juegos</a>
+    <a href="#ventajas">Ventajas</a>
+    <a href="#ayuda">Ayuda</a>
   </nav>
- </div>
-</header>
 
-<main class="container">
-
-<!-- INICIO -->
-
-<section id="inicio" class="page active">
-
- <div class="banner">
-  <div>
-   <span class="tag">BIENVENIDO A RECARGAS AGUS</span>
-   <h1>RECARGÁ Y<br><span>DISFRUTÁ MÁS.</span></h1>
-   <p>Encontrá tus juegos favoritos y prepará tus recargas.</p>
-   <button class="green" onclick="show('juegos')">EXPLORAR JUEGOS →</button>
-  </div>
-  <div class="banner-icon">🎮</div>
- </div>
-
- <div class="title">
-  <h2>🔥 Juegos populares</h2>
- </div>
-
- <div class="search">
-  <input id="searchHome" placeholder="Buscar tu juego favorito..." oninput="filterHome()">
- </div>
-
- <div class="categories">
-  <button class="selected" onclick="category('Todos',this)">Todos</button>
-  <button onclick="category('Acción',this)">Acción</button>
-  <button onclick="category('Móvil',this)">Móvil</button>
-  <button onclick="category('Popular',this)">Populares</button>
- </div>
-
- <div class="grid" id="homeGames"></div>
-
- <div class="title">
-  <h2>⭐ Destacados</h2>
- </div>
-
- <div class="box">
-  <div class="row">
-   <div style="font-size:45px">💎</div>
-   <div>
-    <h3>Free Fire</h3>
-    <p class="muted">Descubrí nuestros paquetes de diamantes.</p>
-   </div>
-  </div>
-  <button class="green" onclick="show('freefire')">VER RECARGAS</button>
- </div>
-
-</section>
-
-<!-- CATÁLOGO -->
-
-<section id="juegos" class="page">
- <h1>Catálogo de juegos</h1>
- <p class="muted">Encontrá tu juego favorito.</p>
-
- <input id="searchGames" placeholder="Buscar juego..." oninput="filterGames()">
-
- <div class="grid" id="allGames"></div>
-</section>
-
-<!-- FREE FIRE -->
-
-<section id="freefire" class="page">
-
- <span class="tag">RECARGAS DISPONIBLES</span>
- <h1>🔥 FREE FIRE</h1>
- <p class="muted">Elegí tu paquete de diamantes.</p>
-
- <div class="box">
-  <h3>Datos del jugador</h3>
-
-  <label>UID de Free Fire</label>
-  <input id="uid" placeholder="Ingresá tu UID" inputmode="numeric">
-
-  <label>País</label>
-  <select id="country" onchange="renderProducts()">
-   <option value="AR">🇦🇷 Argentina</option>
-   <option value="CL">🇨🇱 Chile</option>
-   <option value="MX">🇲🇽 México</option>
-   <option value="CO">🇨🇴 Colombia</option>
-   <option value="PE">🇵🇪 Perú</option>
-   <option value="US">🇺🇸 Estados Unidos</option>
-  </select>
- </div>
-
- <div class="title">
-  <h2>💎 Paquetes de diamantes</h2>
- </div>
-
- <div class="grid" id="products"></div>
-
- <p class="muted" style="font-size:12px">
-  Los precios son ilustrativos y deben verificarse antes de habilitar ventas.
- </p>
-
-</section>
-
-<!-- CARRITO -->
-
-<section id="carrito" class="page">
- <h1>🛒 Carrito</h1>
- <div id="cartItems"></div>
-
- <div class="box">
-  <h2 id="total">Total: $0</h2>
-  <label>Método de pago</label>
-  <select id="payment">
-   <option value="">Seleccionar</option>
-   <option>Mercado Pago (pendiente de integración)</option>
-   <option>Transferencia (pendiente de integración)</option>
-  </select>
-  <button class="green" onclick="checkout()">CREAR PEDIDO DE PRUEBA</button>
-  <p class="muted">Esta versión no procesa pagos reales.</p>
- </div>
-</section>
-
-<!-- PEDIDOS -->
-
-<section id="pedidos" class="page">
- <h1>📦 Mis pedidos</h1>
- <div id="orders"></div>
-</section>
-
-</main>
-
-<footer>
- <div class="logo">RECARGAS <span>AGUS</span></div>
- <p>Tu tienda gamer.</p>
- <p>© 2026 RECARGAS AGUS</p>
-</footer>
-
-<script>
-
-const games=[
- {name:"Free Fire",icon:"🔥",category:"Acción",page:"freefire",cover:"ff"},
- {name:"Roblox",icon:"🧱",category:"Popular",page:null,cover:"rb"},
- {name:"PUBG Mobile",icon:"🎯",category:"Acción",page:null,cover:"pubg"},
- {name:"Mobile Legends",icon:"⚔️",category:"Móvil",page:null,cover:"ml"},
- {name:"Otros juegos",icon:"🎮",category:"Popular",page:null,cover:""}
-];
-
-const packages=[
- {name:"100 Diamantes",price:1490},
- {name:"310 Diamantes",price:4290},
- {name:"520 Diamantes",price:6990},
- {name:"1060 Diamantes",price:13990},
- {name:"2180 Diamantes",price:27990},
- {name:"5600 Diamantes",price:69990}
-];
-
-let cart=JSON.parse(localStorage.getItem("agusCart")||"[]");
-let orders=JSON.parse(localStorage.getItem("agusOrders")||"[]");
-
-function show(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="carrito")renderCart();
- if(id==="pedidos")renderOrders();
- window.scrollTo(0,0);
-}
-
-function gameCard(g){
- return `
- <div class="card" data-category="${g.category}">
-  <div class="cover ${g.cover}">${g.icon}</div>
-  <div class="info">
-   <h3>${g.name}</h3>
-   <p>${g.category}</p>
-   <button class="${g.page?'green':'dark'}"
-    ${g.page?`onclick="show('${g.page}')`:'disabled'}>
-    ${g.page?'VER RECARGAS':'PRÓXIMAMENTE'}
-   </button>
-  </div>
- </div>`;
-}
-
-function renderGames(){
- homeGames.innerHTML=games.map(gameCard).join("");
- allGames.innerHTML=games.map(gameCard).join("");
-}
-
-function filterHome(){
- const q=searchHome.value.toLowerCase();
- document.querySelectorAll("#homeGames .card").forEach(c=>{
-  c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
- });
-}
-
-function filterGames(){
- const q=searchGames.value.toLowerCase();
- document.querySelectorAll("#allGames .card").forEach(c=>{
-  c.style.display=c.innerText.toLowerCase().includes(q)?"":"none";
- });
-}
-
-function category(cat,button){
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
-
- document.querySelectorAll("#homeGames .card").forEach(c=>{
-  c.style.display=cat==="Todos"||c.dataset.category===cat?"":"none";
- });
-}
-
-function money(v){
- return "$"+v.toLocaleString("es-AR");
-}
-
-function renderProducts(){
- products.innerHTML=packages.map((p,i)=>`
- <div class="card product">
-  <div class="cover">💎</div>
-  <div class="info">
-   <span class="tag">FREE FIRE</span>
-   <h3>${p.name}</h3>
-   <div class="price">${money(p.price)}</div>
-   <button class="green" onclick="addProduct(${i})">AGREGAR</button>
-  </div>
- </div>
- `).join("");
-}
-
-function addProduct(i){
- const id=uid.value.trim();
-
- if(!/^\d{6,15}$/.test(id)){
-  alert("Ingresá un UID válido.");
-  return;
- }
-
- cart.push({...packages[i],uid:id,country:country.value});
- save();
- alert("Agregado al carrito.");
-}
-
-function save(){
- localStorage.setItem("agusCart",JSON.stringify(cart));
- localStorage.setItem("agusOrders",JSON.stringify(orders));
- count.textContent=cart.length;
-}
-
-function renderCart(){
- cartItems.innerHTML=cart.length?cart.map((p,i)=>`
-  <div class="cart-item">
-   <h3>💎 ${p.name}</h3>
-   <p>UID: ${p.uid}</p>
-   <p>${money(p.price)}</p>
-   <button class="dark" onclick="removeProduct(${i})">ELIMINAR</button>
-  </div>
- `).join(""):"<p class='muted'>Tu carrito está vacío.</p>";
-
- total.textContent="Total: "+money(cart.reduce((s,p)=>s+p.price,0));
-}
-
-function removeProduct(i){
- cart.splice(i,1);
- save();
- renderCart();
-}
-
-function checkout(){
- if(!cart.length){
-  alert("El carrito está vacío.");
-  return;
- }
- if(!payment.value){
-  alert("Seleccioná un método de pago.");
-  return;
- }
-
- orders.unshift({
-  number:Date.now(),
-  date:new Date().toLocaleString("es-AR"),
-  products:[...cart],
-  status:"Pedido de prueba"
- });
-
- cart=[];
- save();
- alert("Pedido de prueba creado. No se realizó ningún cobro.");
- show("pedidos");
-}
-
-function renderOrders(){
- orders.innerHTML=ordersData();
-}
-
-function ordersData(){
- if(!orders.length)return "<p class='muted'>Todavía no tenés pedidos.</p>";
- return orders.map(o=>`
-  <div class="box">
-   <h3>Pedido #${o.number}</h3>
-   <p>${o.date}</p>
-   <span class="tag">${o.status}</span>
-   <p>${o.products.length} productos</p>
-  </div>
- `).join("");
-}
-
-renderGames();
-renderProducts();
-save();
-
-</script>
-
-</body>
-</html>
+  <select class="country" id="country">
+    <option value="">País</option>
+    <option>Argentina</option>
+    <option>Chile</option>
+    <option>Uruguay</option>
+    <option>Paraguay</option>
+    <option>Bolivia</option>
+    <option>Perú</option>
+    <option>Colombia</option>
+    <option>Brasil</option>
+    <option
