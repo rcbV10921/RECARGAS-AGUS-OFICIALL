@@ -286,4 +286,465 @@ footer span{
   </div>
 
   <nav class="navlinks">
-   <a onclick="page
+   <a onclick="page('inicio')">Inicio</a>
+   <a onclick="page('juegos')">Juegos</a>
+   <a onclick="page('freefire')">Free Fire</a>
+   <a onclick="page('pedidos')">Pedidos</a>
+  </nav>
+
+  <button class="green" onclick="page('carrito')">
+   🛒 <span id="cantidad">0</span>
+  </button>
+
+ </div>
+</header>
+
+<main class="container">
+
+<!-- INICIO -->
+
+<section id="inicio" class="page active">
+
+ <div class="hero">
+
+  <div>
+   <span class="badge">TIENDA GAMER</span>
+
+   <h1>
+    TUS JUEGOS.<br>
+    <span>TUS RECARGAS.</span>
+   </h1>
+
+   <p>
+    Encontrá tus juegos favoritos y prepará
+    tus recargas desde RECARGAS AGUS.
+   </p>
+
+   <button class="green" onclick="page('juegos')">
+    EXPLORAR JUEGOS →
+   </button>
+  </div>
+
+  <div class="hero-icon">🎮</div>
+
+ </div>
+
+ <div class="section-title">
+  <h2>Juegos populares</h2>
+ </div>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="game-image">🔥</div>
+   <div class="card-content">
+    <h3>Free Fire</h3>
+    <p>Diamantes</p>
+    <button class="green" onclick="page('freefire')">
+     RECARGAR
+    </button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="game-image">🧱</div>
+   <div class="card-content">
+    <h3>Roblox</h3>
+    <p>Robux</p>
+    <button class="secondary" disabled>PRÓXIMAMENTE</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="game-image">⚔️</div>
+   <div class="card-content">
+    <h3>Otros juegos</h3>
+    <p>Próximamente</p>
+    <button class="secondary" disabled>PRÓXIMAMENTE</button>
+   </div>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- JUEGOS -->
+
+<section id="juegos" class="page">
+
+ <h1>Catálogo de juegos</h1>
+
+ <input
+  id="buscar"
+  placeholder="Buscar un juego..."
+  oninput="buscarJuego()"
+ >
+
+ <div class="grid" id="catalogo"></div>
+
+</section>
+
+<!-- FREE FIRE -->
+
+<section id="freefire" class="page">
+
+ <span class="badge">RECARGAS</span>
+
+ <h1>🔥 FREE FIRE</h1>
+
+ <p style="color:var(--gray)">
+  Seleccioná tu paquete de diamantes.
+ </p>
+
+ <div class="form-box">
+
+  <h3>Datos del jugador</h3>
+
+  <label>UID de Free Fire</label>
+
+  <input
+   id="uid"
+   type="text"
+   inputmode="numeric"
+   placeholder="Ingresá tu UID"
+  >
+
+  <label>País</label>
+
+  <select id="pais" onchange="renderProductos()">
+   <option value="AR">🇦🇷 Argentina</option>
+   <option value="CL">🇨🇱 Chile</option>
+   <option value="MX">🇲🇽 México</option>
+   <option value="CO">🇨🇴 Colombia</option>
+   <option value="PE">🇵🇪 Perú</option>
+   <option value="US">🇺🇸 Estados Unidos</option>
+  </select>
+
+ </div>
+
+ <div class="section-title">
+  <h2>💎 Diamantes</h2>
+ </div>
+
+ <div class="grid" id="productos"></div>
+
+ <p class="notice">
+  Los precios son demostrativos y deben configurarse
+  según los proveedores y países antes de vender.
+ </p>
+
+</section>
+
+<!-- CARRITO -->
+
+<section id="carrito" class="page">
+
+ <h1>🛒 Mi carrito</h1>
+
+ <div id="lista"></div>
+
+ <div class="form-box">
+
+  <h2 id="total">Total: $0</h2>
+
+  <label>Método de pago</label>
+
+  <select id="pago">
+   <option value="">Seleccionar método</option>
+   <option>Mercado Pago (pendiente de integración)</option>
+   <option>Transferencia (pendiente de integración)</option>
+  </select>
+
+  <button class="green" onclick="comprar()">
+   CREAR PEDIDO DE PRUEBA
+  </button>
+
+  <p class="notice">
+   No se realizan cobros reales en esta versión.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- PEDIDOS -->
+
+<section id="pedidos" class="page">
+
+ <h1>Mis pedidos</h1>
+
+ <div id="historial"></div>
+
+</section>
+
+</main>
+
+<footer>
+ <div class="logo">
+  RECARGAS <span>AGUS</span>
+ </div>
+
+ <p>Tu tienda gamer.</p>
+ <p>© 2026 RECARGAS AGUS</p>
+</footer>
+
+<script>
+
+const juegos=[
+ {nombre:"Free Fire",icono:"🔥",pagina:"freefire"},
+ {nombre:"Roblox",icono:"🧱",pagina:null},
+ {nombre:"Otros juegos",icono:"🎮",pagina:null}
+];
+
+const paquetes=[
+ {nombre:"100 Diamantes",precio:1490},
+ {nombre:"310 Diamantes",precio:4290},
+ {nombre:"520 Diamantes",precio:6990},
+ {nombre:"1060 Diamantes",precio:13990},
+ {nombre:"2180 Diamantes",precio:27990},
+ {nombre:"5600 Diamantes",precio:69990}
+];
+
+let carrito=JSON.parse(localStorage.getItem("agus_carrito")||"[]");
+let pedidos=JSON.parse(localStorage.getItem("agus_pedidos")||"[]");
+
+const monedas={
+ AR:{simbolo:"$",cambio:1},
+ CL:{simbolo:"$",cambio:1},
+ MX:{simbolo:"$",cambio:1},
+ CO:{simbolo:"$",cambio:1},
+ PE:{simbolo:"S/",cambio:1},
+ US:{simbolo:"$",cambio:1}
+};
+
+function precio(valor){
+ const moneda=monedas[pais.value];
+ return moneda.simbolo+valor.toLocaleString("es");
+}
+
+function page(id){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ if(id==="carrito")mostrarCarrito();
+ if(id==="pedidos")mostrarPedidos();
+
+ window.scrollTo(0,0);
+}
+
+function renderProductos(){
+
+ document.getElementById("productos").innerHTML=
+ paquetes.map((p,i)=>`
+
+ <div class="card">
+
+  <div class="game-image">💎</div>
+
+  <div class="card-content">
+
+   <span class="badge">FREE FIRE</span>
+
+   <h3>${p.nombre}</h3>
+
+   <div class="price">${precio(p.precio)}</div>
+
+   <button class="green" onclick="agregar(${i})">
+    AGREGAR AL CARRITO
+   </button>
+
+  </div>
+
+ </div>
+
+ `).join("");
+
+}
+
+function renderCatalogo(){
+
+ document.getElementById("catalogo").innerHTML=
+ juegos.map(j=>`
+
+ <div class="card">
+
+  <div class="game-image">${j.icono}</div>
+
+  <div class="card-content">
+
+   <h3>${j.nombre}</h3>
+
+   <button class="${j.pagina?'green':'secondary'}"
+    ${j.pagina?`onclick="page('${j.pagina}')`:'disabled'}>
+    ${j.pagina?'VER PRODUCTOS':'PRÓXIMAMENTE'}
+   </button>
+
+  </div>
+
+ </div>
+
+ `).join("");
+
+}
+
+function buscarJuego(){
+
+ let texto=document.getElementById("buscar").value.toLowerCase();
+
+ document.querySelectorAll("#catalogo .card").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(texto)
+  ?"block":"none";
+ });
+
+}
+
+function agregar(i){
+
+ let uid=document.getElementById("uid").value.trim();
+
+ if(!/^\d{6,15}$/.test(uid)){
+  alert("Ingresá un UID válido.");
+  return;
+ }
+
+ carrito.push({
+  ...paquetes[i],
+  uid:uid,
+  pais:pais.value
+ });
+
+ guardar();
+
+ alert("Producto agregado correctamente.");
+
+}
+
+function guardar(){
+
+ localStorage.setItem("agus_carrito",JSON.stringify(carrito));
+
+ localStorage.setItem("agus_pedidos",JSON.stringify(pedidos));
+
+ document.getElementById("cantidad").textContent=carrito.length;
+
+}
+
+function mostrarCarrito(){
+
+ let lista=document.getElementById("lista");
+
+ if(carrito.length===0){
+
+  lista.innerHTML="<p>Tu carrito está vacío.</p>";
+
+  document.getElementById("total").textContent="Total: $0";
+
+  return;
+
+ }
+
+ lista.innerHTML=carrito.map((p,i)=>`
+
+ <div class="cart-item">
+
+  <h3>💎 ${p.nombre}</h3>
+
+  <p>UID: ${p.uid}</p>
+
+  <p>${precio(p.precio)}</p>
+
+  <button class="secondary" onclick="eliminar(${i})">
+   ELIMINAR
+  </button>
+
+ </div>
+
+ `).join("");
+
+ let total=carrito.reduce((s,p)=>s+p.precio,0);
+
+ document.getElementById("total").textContent=
+ "Total: "+precio(total);
+
+}
+
+function eliminar(i){
+
+ carrito.splice(i,1);
+
+ guardar();
+
+ mostrarCarrito();
+
+}
+
+function comprar(){
+
+ if(carrito.length===0){
+  alert("Tu carrito está vacío.");
+  return;
+ }
+
+ if(!document.getElementById("pago").value){
+  alert("Seleccioná un método de pago.");
+  return;
+ }
+
+ let pedido={
+  numero:Date.now(),
+  productos:[...carrito],
+  fecha:new Date().toLocaleString("es-AR"),
+  estado:"Pedido de prueba"
+ };
+
+ pedidos.unshift(pedido);
+
+ carrito=[];
+
+ guardar();
+
+ alert("Pedido de prueba creado. No se realizó ningún cobro.");
+
+ page("pedidos");
+
+}
+
+function mostrarPedidos(){
+
+ let historial=document.getElementById("historial");
+
+ if(pedidos.length===0){
+  historial.innerHTML="<p>Todavía no tenés pedidos.</p>";
+  return;
+ }
+
+ historial.innerHTML=pedidos.map(p=>`
+
+ <div class="card" style="margin-bottom:15px;padding:20px">
+
+  <h3>Pedido #${p.numero}</h3>
+
+  <p>${p.fecha}</p>
+
+  <span class="badge">${p.estado}</span>
+
+  <p>${p.productos.length} productos</p>
+
+ </div>
+
+ `).join("");
+
+}
+
+renderProductos();
+renderCatalogo();
+guardar();
+
+</script>
+
+</body>
+</html>
