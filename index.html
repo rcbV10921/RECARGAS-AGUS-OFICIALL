@@ -6,101 +6,272 @@
 <title>RECARGAS AGUS</title>
 
 <style>
+:root{
+ --black:#080a08;
+ --dark:#111511;
+ --panel:#171d18;
+ --green:#39ff14;
+ --green2:#20c900;
+ --white:#ffffff;
+ --gray:#a3aca3;
+}
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
+ background:var(--black);
+ color:var(--white);
  font-family:Arial,sans-serif;
- background:#0b1020;
+}
+
+header{
+ background:#0c100d;
+ border-bottom:1px solid #263126;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.nav{
+ max-width:1250px;
+ margin:auto;
+ padding:17px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.logo span{
+ color:var(--green);
+}
+
+.navlinks{
+ display:flex;
+ gap:20px;
+}
+
+.navlinks a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ cursor:pointer;
+}
+
+.navlinks a:hover{
+ color:var(--green);
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:9px;
+ padding:12px 17px;
+ font-weight:bold;
+}
+
+.green{
+ background:var(--green);
+ color:black;
+}
+
+.green:hover{
+ background:#7bff63;
+}
+
+.secondary{
+ background:#222a22;
  color:white;
 }
-header{
- background:#121a30;
- padding:18px;
+
+.container{
+ max-width:1250px;
+ margin:auto;
+ padding:25px 20px;
+}
+
+.hero{
+ background:linear-gradient(120deg,#182018,#101610);
+ border:1px solid #273727;
+ border-radius:18px;
+ padding:45px 35px;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:25px;
+}
+
+.hero h1{
+ font-size:clamp(30px,5vw,53px);
+ margin:10px 0;
+}
+
+.hero h1 span{
+ color:var(--green);
+}
+
+.hero p{
+ color:var(--gray);
+ max-width:500px;
+ line-height:1.7;
+}
+
+.hero-icon{
+ font-size:95px;
+}
+
+.section-title{
+ margin:38px 0 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
  flex-wrap:wrap;
- border-bottom:2px solid #7655ff;
 }
-.logo{
- font-size:23px;
- font-weight:bold;
+
+.section-title h2{
+ margin:0;
 }
-.logo span{color:#00e5d0}
-nav button{
- background:transparent;
- color:white;
- border:0;
- padding:10px;
- cursor:pointer;
-}
-main{
- max-width:1100px;
- margin:auto;
- padding:20px;
-}
-.hero{
- background:linear-gradient(120deg,#29205d,#123c50);
- padding:35px;
- border-radius:20px;
- margin-bottom:25px;
-}
-.hero h1{font-size:38px}
-.hero p{color:#ddd}
-h2{margin-top:30px}
+
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
+ grid-template-columns:repeat(4,1fr);
+ gap:17px;
 }
+
 .card{
- background:#17213a;
- border:1px solid #303d60;
- border-radius:15px;
- padding:20px;
+ background:var(--panel);
+ border:1px solid #283128;
+ border-radius:14px;
+ overflow:hidden;
+ transition:.2s;
 }
-.card h3{margin-top:8px}
+
+.card:hover{
+ border-color:var(--green);
+ transform:translateY(-3px);
+}
+
+.game-image{
+ height:135px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+ background:linear-gradient(135deg,#202a20,#101510);
+}
+
+.card-content{
+ padding:17px;
+}
+
+.card h3{
+ margin:5px 0;
+}
+
+.card p{
+ color:var(--gray);
+ font-size:13px;
+}
+
+.card button{
+ width:100%;
+ margin-top:12px;
+}
+
+.badge{
+ display:inline-block;
+ background:#203820;
+ color:var(--green);
+ border-radius:5px;
+ padding:5px 9px;
+ font-size:11px;
+ font-weight:bold;
+}
+
 .price{
- color:#00e5d0;
  font-size:23px;
  font-weight:bold;
+ color:var(--green);
+ margin:15px 0;
 }
-button,.btn{
- background:#7655ff;
- color:white;
- border:0;
- border-radius:10px;
- padding:12px 17px;
- cursor:pointer;
- font-weight:bold;
-}
-button:hover,.btn:hover{background:#927aff}
+
 input,select{
  width:100%;
- padding:13px;
- margin:8px 0 15px;
- background:#0b1428;
+ padding:14px;
+ background:#0b100b;
+ border:1px solid #344034;
+ border-radius:8px;
  color:white;
- border:1px solid #38476b;
- border-radius:9px;
+ outline:none;
+ margin:8px 0 15px;
 }
-.page{display:none}
-.page.active{display:block}
+
+input:focus,select:focus{
+ border-color:var(--green);
+}
+
+.form-box{
+ background:var(--panel);
+ border:1px solid #283128;
+ border-radius:14px;
+ padding:22px;
+ margin:20px 0;
+}
+
+.page{
+ display:none;
+}
+
+.page.active{
+ display:block;
+}
+
 footer{
+ margin-top:60px;
+ background:#0c100d;
+ border-top:1px solid #263126;
+ padding:30px 20px;
  text-align:center;
- padding:25px;
- color:#aaa;
- margin-top:40px;
+ color:var(--gray);
 }
+
+footer span{
+ color:var(--green);
+}
+
 .cart-item{
- background:#17213a;
- padding:15px;
- margin:10px 0;
+ background:var(--panel);
+ border:1px solid #283128;
+ padding:16px;
  border-radius:10px;
+ margin:12px 0;
 }
+
 .notice{
- color:#ffe39b;
- font-size:13px;
+ color:#b5c5b5;
+ font-size:12px;
+ line-height:1.6;
+}
+
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .navlinks{display:none}
+}
+
+@media(max-width:480px){
+ .grid{grid-template-columns:1fr 1fr}
+ .hero{padding:25px 18px}
+ .hero-icon{font-size:55px}
+ .container{padding:18px 12px}
+ .logo{font-size:19px}
 }
 </style>
 </head>
@@ -108,266 +279,11 @@ footer{
 <body>
 
 <header>
- <div class="logo">RECARGAS <span>AGUS</span></div>
+ <div class="nav">
 
- <nav>
-  <button onclick="showPage('inicio')">Inicio</button>
-  <button onclick="showPage('freefire')">Free Fire</button>
-  <button onclick="showPage('pedidos')">Pedidos</button>
-  <button onclick="showPage('ayuda')">Ayuda</button>
-  <button onclick="showPage('carrito')">🛒 <span id="cantidad">0</span></button>
- </nav>
-</header>
-
-<main>
-
-<!-- INICIO -->
-<section id="inicio" class="page active">
-
- <div class="hero">
-  <h1>RECARGAS AGUS 🔥</h1>
-  <p>Tu tienda gamer favorita.</p>
-  <p>Recargá tus juegos de manera fácil y rápida.</p>
-  <button onclick="showPage('freefire')">
-   COMPRAR AHORA
-  </button>
- </div>
-
- <h2>🎮 Nuestros juegos</h2>
-
- <div class="grid">
-  <div class="card">
-   <h3>🔥 Free Fire</h3>
-   <p>Diamantes y recargas.</p>
-   <button onclick="showPage('freefire')">Ver productos</button>
+  <div class="logo">
+   RECARGAS <span>AGUS</span>
   </div>
 
-  <div class="card">
-   <h3>🧱 Roblox</h3>
-   <p>Próximamente.</p>
-  </div>
-
-  <div class="card">
-   <h3>🎮 Otros juegos</h3>
-   <p>Próximamente.</p>
-  </div>
- </div>
-
-</section>
-
-<!-- FREE FIRE -->
-<section id="freefire" class="page">
-
- <h1>🔥 FREE FIRE</h1>
- <p>Ingresá tu UID para continuar.</p>
-
- <div class="card">
-  <label>UID del jugador</label>
-  <input id="uid" type="number" placeholder="Ingresá tu UID">
-
-  <label>País</label>
-  <select id="pais">
-   <option value="AR">Argentina</option>
-   <option value="CL">Chile</option>
-   <option value="MX">México</option>
-   <option value="CO">Colombia</option>
-   <option value="PE">Perú</option>
-   <option value="US">Estados Unidos</option>
-  </select>
- </div>
-
- <h2>💎 Paquetes de diamantes</h2>
-
- <div class="grid" id="productos"></div>
-
-</section>
-
-<!-- CARRITO -->
-<section id="carrito" class="page">
-
- <h1>🛒 Mi carrito</h1>
-
- <div id="lista"></div>
-
- <h2 id="total">Total: $0</h2>
-
- <button onclick="comprar()">CONFIRMAR PEDIDO DE PRUEBA</button>
-
- <p class="notice">
- Esta versión no realiza cobros reales.
- </p>
-
-</section>
-
-<!-- PEDIDOS -->
-<section id="pedidos" class="page">
-
- <h1>📦 Mis pedidos</h1>
-
- <div id="historial"></div>
-
-</section>
-
-<!-- AYUDA -->
-<section id="ayuda" class="page">
-
- <h1>🎧 Atención al cliente</h1>
-
- <div class="card">
-  <h3>¿Necesitás ayuda?</h3>
-  <p>Próximamente habilitaremos nuestro soporte.</p>
-  <p>Recordá que nunca debés compartir tu contraseña.</p>
- </div>
-
-</section>
-
-</main>
-
-<footer>
- © 2026 RECARGAS AGUS
-</footer>
-
-<script>
-
-const paquetes=[
- {nombre:"100 Diamantes",precio:1490},
- {nombre:"310 Diamantes",precio:4290},
- {nombre:"520 Diamantes",precio:6990},
- {nombre:"1060 Diamantes",precio:13990},
- {nombre:"2180 Diamantes",precio:27990},
- {nombre:"5600 Diamantes",precio:69990}
-];
-
-let carrito=JSON.parse(localStorage.getItem("carritoAgus")||"[]");
-let pedidos=JSON.parse(localStorage.getItem("pedidosAgus")||"[]");
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
- document.getElementById(id).classList.add("active");
-
- if(id==="carrito")mostrarCarrito();
- if(id==="pedidos")mostrarPedidos();
-
- window.scrollTo(0,0);
-}
-
-function renderProductos(){
- const cont=document.getElementById("productos");
-
- cont.innerHTML=paquetes.map((p,i)=>`
-  <div class="card">
-   <h3>💎 ${p.nombre}</h3>
-   <p class="price">$${p.precio.toLocaleString("es-AR")}</p>
-   <button onclick="agregar(${i})">AGREGAR</button>
-  </div>
- `).join("");
-}
-
-function agregar(i){
-
- const uid=document.getElementById("uid").value;
-
- if(!/^\d{6,15}$/.test(uid)){
-  alert("Ingresá un UID válido.");
-  return;
- }
-
- carrito.push({
-  ...paquetes[i],
-  uid:uid
- });
-
- guardar();
-
- alert("Producto agregado al carrito.");
-}
-
-function guardar(){
- localStorage.setItem("carritoAgus",JSON.stringify(carrito));
- localStorage.setItem("pedidosAgus",JSON.stringify(pedidos));
- document.getElementById("cantidad").textContent=carrito.length;
-}
-
-function mostrarCarrito(){
-
- const lista=document.getElementById("lista");
-
- if(carrito.length===0){
-  lista.innerHTML="<p>Tu carrito está vacío.</p>";
-  document.getElementById("total").textContent="Total: $0";
-  return;
- }
-
- lista.innerHTML=carrito.map((p,i)=>`
-  <div class="cart-item">
-   <b>${p.nombre}</b>
-   <p>UID: ${p.uid}</p>
-   <p>$${p.precio.toLocaleString("es-AR")}</p>
-   <button onclick="eliminar(${i})">Eliminar</button>
-  </div>
- `).join("");
-
- let total=carrito.reduce((s,p)=>s+p.precio,0);
-
- document.getElementById("total").textContent=
- "Total: $"+total.toLocaleString("es-AR");
-}
-
-function eliminar(i){
- carrito.splice(i,1);
- guardar();
- mostrarCarrito();
-}
-
-function comprar(){
-
- if(carrito.length===0){
-  alert("El carrito está vacío.");
-  return;
- }
-
- let pedido={
-  numero:Date.now(),
-  productos:[...carrito],
-  fecha:new Date().toLocaleString("es-AR"),
-  estado:"Pendiente de pago"
- };
-
- pedidos.unshift(pedido);
- carrito=[];
-
- guardar();
-
- alert("Pedido de prueba creado. No se realizó ningún cobro.");
-
- showPage("pedidos");
-}
-
-function mostrarPedidos(){
-
- const historial=document.getElementById("historial");
-
- if(pedidos.length===0){
-  historial.innerHTML="<p>Todavía no tenés pedidos.</p>";
-  return;
- }
-
- historial.innerHTML=pedidos.map(p=>`
-  <div class="card">
-   <h3>Pedido #${p.numero}</h3>
-   <p>${p.fecha}</p>
-   <p>Estado: ${p.estado}</p>
-   <p>${p.productos.length} productos</p>
-  </div>
- `).join("");
-}
-
-renderProductos();
-guardar();
-
-</script>
-
-</body>
-</html>
+  <nav class="navlinks">
+   <a onclick="page
